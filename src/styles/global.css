@@ -1,0 +1,105 @@
+/* ============================================
+   GOBARdhan — Global Styles
+   Agricultural • Futuristic • Vibrant
+   ============================================ */
+
+:root {
+  /* Primary palette — deep forest greens */
+  --bg-primary: #060d06;
+  --bg-secondary: #0a1f0a;
+  --bg-card: #0d1a0dcc;
+  --bg-card-solid: #0d1a0d;
+
+  /* Accent greens */
+  --green-neon: #7cfc00;
+  --green-bright: #2ecc40;
+  --green-mid: #22aa33;
+  --green-dark: #1a5a1a;
+
+  /* Status colors */
+  --danger: #ff4444;
+  --warning: #ff9800;
+  --safe: #2ecc40;
+  --info: #2196F3;
+
+  /* Typography */
+  --font-display: 'Orbitron', monospace;
+  --font-body: 'Space Grotesk', sans-serif;
+
+  /* Spacing */
+  --gap: 1rem;
+  --radius: 12px;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-primary);
+  color: #e0e0e0;
+  overflow-x: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+#root {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--green-dark);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--green-mid);
+}
+
+/* Selection */
+::selection {
+  background: var(--green-neon);
+  color: var(--bg-primary);
+}
+
+/* Global utility animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow {
+  0%, 100% { filter: drop-shadow(0 0 8px var(--green-neon)); }
+  50% { filter: drop-shadow(0 0 16px var(--green-bright)); }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Canvas containers — prevent overflow and layout shift */
+canvas {
+  display: block;
+  touch-action: none;
+}

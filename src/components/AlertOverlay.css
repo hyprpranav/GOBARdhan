@@ -1,0 +1,60 @@
+.alert-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(180, 0, 0, 0.85);
+  animation: alertPulse 1s ease-in-out infinite alternate;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+}
+
+@keyframes alertPulse {
+  0% { background-color: rgba(180, 0, 0, 0.85); }
+  100% { background-color: rgba(220, 20, 20, 0.95); }
+}
+
+.alert-overlay__content {
+  text-align: center;
+  padding: 2rem;
+  max-width: 90vw;
+}
+
+.alert-overlay__icon {
+  font-size: 4rem;
+  animation: shake 0.4s ease-in-out infinite alternate;
+}
+
+@keyframes shake {
+  0% { transform: translateX(-4px) rotate(-2deg); }
+  100% { transform: translateX(4px) rotate(2deg); }
+}
+
+.alert-overlay__title {
+  font-family: 'Orbitron', monospace;
+  font-size: 1.8rem;
+  color: #fff;
+  margin: 1rem 0;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+  letter-spacing: 3px;
+}
+
+.alert-overlay__reason {
+  font-family: 'Space Grotesk', sans-serif;
+  color: #ffcccc;
+  font-size: 1rem;
+  margin: 0.5rem 0;
+  padding: 0.5rem 1rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+}
+
+.alert-overlay__dismiss {
+  font-family: 'Space Grotesk', sans-serif;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.8rem;
+  margin-top: 2rem;
+}

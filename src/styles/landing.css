@@ -1,0 +1,158 @@
+/* ============================================
+   Landing Page — Full-screen immersive 3D
+   ============================================ */
+
+.landing {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 120%, #0a2a0a 0%, #060d06 60%, #020502 100%);
+}
+
+/* 3D Canvas — full background */
+.landing__canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* UI Overlay */
+.landing__overlay {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem 1.5rem;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center 70%, transparent 40%, rgba(6, 13, 6, 0.7) 100%);
+}
+
+.landing__overlay > * {
+  pointer-events: auto;
+}
+
+/* Header */
+.landing__header {
+  text-align: center;
+  animation: fadeIn 1s ease-out;
+}
+
+.landing__tagline {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: rgba(224, 255, 224, 0.8);
+  margin-top: 0.75rem;
+  letter-spacing: 1px;
+}
+
+.landing__subtitle {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  color: rgba(124, 252, 0, 0.5);
+  margin-top: 0.5rem;
+  letter-spacing: 0.5px;
+}
+
+/* CTA Button */
+.landing__cta {
+  display: flex;
+  justify-content: center;
+  animation: fadeIn 1.5s ease-out;
+}
+
+.landing__button {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2.5rem;
+  background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+  border: 2px solid var(--green-neon);
+  border-radius: 50px;
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 30px rgba(124, 252, 0, 0.2), inset 0 0 20px rgba(124, 252, 0, 0.05);
+}
+
+.landing__button:hover {
+  background: linear-gradient(135deg, var(--green-mid), var(--green-bright));
+  box-shadow: 0 0 50px rgba(124, 252, 0, 0.4), inset 0 0 30px rgba(124, 252, 0, 0.1);
+  transform: scale(1.05);
+}
+
+.landing__button:active {
+  transform: scale(0.98);
+}
+
+.landing__button-arrow {
+  font-size: 1.3rem;
+  transition: transform 0.3s ease;
+}
+
+.landing__button:hover .landing__button-arrow {
+  transform: translateX(4px);
+}
+
+/* Footer stats */
+.landing__footer {
+  animation: fadeIn 2s ease-out;
+}
+
+.landing__stats {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.landing__stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: rgba(224, 255, 224, 0.6);
+}
+
+.landing__stat-icon {
+  font-size: 1.5rem;
+  animation: glow 3s ease-in-out infinite;
+}
+
+/* ---- Responsive ---- */
+@media (max-width: 480px) {
+  .landing__overlay {
+    padding: 1.5rem 1rem;
+  }
+
+  .landing__button {
+    padding: 0.85rem 2rem;
+    font-size: 0.85rem;
+  }
+
+  .landing__stats {
+    gap: 1.2rem;
+  }
+}
+
+@media (min-width: 768px) {
+  .landing__tagline {
+    font-size: 1.3rem;
+  }
+
+  .landing__button {
+    padding: 1.2rem 3rem;
+    font-size: 1.1rem;
+  }
+}
